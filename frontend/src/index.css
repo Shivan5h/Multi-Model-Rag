@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom CSS variables ────────────────────────────────────────── */
+:root {
+  --color-surface-0: #0a0a0f;
+  --color-surface-1: #111118;
+  --color-surface-2: #18181f;
+  --color-surface-3: #1f1f28;
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-border: #2a2a35;
+}
+
+/* ── Base ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111118; }
+::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a48; }
+
+/* ── Glass surface ───────────────────────────────────────────────── */
+.glass {
+  background: rgba(17, 17, 24, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 42, 53, 0.8);
+}
+
+/* ── Numeric monospace ───────────────────────────────────────────── */
+.mono { font-family: "JetBrains Mono", "Fira Code", monospace; }
+
+/* ── Focus ring ──────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* ── Markdown prose in chat ──────────────────────────────────────── */
+.prose-dark {
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+.prose-dark h1, .prose-dark h2, .prose-dark h3 {
+  color: #f1f5f9;
+  margin: 0.75em 0 0.4em;
+  font-weight: 600;
+}
+.prose-dark p { margin: 0.5em 0; }
+.prose-dark code {
+  background: #1f1f28;
+  color: #818cf8;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875em;
+}
+.prose-dark pre {
+  background: #1f1f28;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.prose-dark pre code { background: none; padding: 0; color: #c4b5fd; }
+.prose-dark ul, .prose-dark ol { padding-left: 1.4em; margin: 0.4em 0; }
+.prose-dark li { margin: 0.25em 0; }
+.prose-dark a { color: #818cf8; text-decoration: underline; }
+.prose-dark blockquote {
+  border-left: 3px solid #6366f1;
+  padding-left: 1em;
+  color: #94a3b8;
+  margin: 0.5em 0;
+}
+.prose-dark table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.prose-dark th, .prose-dark td {
+  border: 1px solid #2a2a35;
+  padding: 0.4em 0.8em;
+  text-align: left;
+}
+.prose-dark th { background: #1f1f28; color: #94a3b8; font-weight: 500; }
+
+/* ── Animations ──────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease-in-out; }
+.animate-slide-up { animation: slideUp 0.25s ease-out; }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* ── Spinner ─────────────────────────────────────────────────────── */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Status dot ──────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.green { background: #22c55e; box-shadow: 0 0 6px #22c55e80; }
+.status-dot.amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b80; }
+.status-dot.red   { background: #ef4444; box-shadow: 0 0 6px #ef444480; }
+
+/* ── Drag-over highlight ─────────────────────────────────────────── */
+.drag-over {
+  border-color: #6366f1 !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ── Named color utilities (used via inline style references) ─────── */
+.bg-surface-0  { background-color: #0a0a0f; }
+.bg-surface-1  { background-color: #111118; }
+.bg-surface-2  { background-color: #18181f; }
+.bg-surface-3  { background-color: #1f1f28; }
+.bg-surface-4  { background-color: #26262f; }
+.text-accent   { color: #6366f1; }
+.bg-accent     { background-color: #6366f1; }
+.hover\:bg-accent-hover:hover { background-color: #818cf8; }
+.border-border { border-color: #2a2a35; }
+.border-border-strong { border-color: #3a3a48; }
+.text-text-primary   { color: #e2e8f0; }
+.text-text-secondary { color: #94a3b8; }
+.text-text-muted     { color: #64748b; }
+.text-success  { color: #22c55e; }
+.text-warning  { color: #f59e0b; }
+.text-danger   { color: #ef4444; }
+.bg-warning    { background-color: #f59e0b; }

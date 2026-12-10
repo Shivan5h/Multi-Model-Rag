@@ -1,0 +1,16 @@
+allowed_extensions:
+- pdf
+- xlsx
+- xls
+- csv
+- png
+- jpg
+- jpeg
+- txt
+- md
+backend_port: 8000
+log_level: INFO
+max_file_size_mb: 50
+max_retries: 2
+rag_base_url: https://8ec0-35-237-147-171.ngrok-free.app
+request_timeout: 60
